@@ -1,0 +1,73 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>强势股回调研究 · 交易时机与个股选择</title>
+<style>
+:root{--ink:#132f38;--sub:#4b646a;--green:#007469;--line:#d8e1df;--tint:#e0f2ed;--rust:#ad472d}*{box-sizing:border-box}body{margin:0;font:16px/1.72 system-ui,"Microsoft Yahei",sans-serif;color:var(--ink);background:#f5f6f2;font-variant-numeric:tabular-nums}main,header>div{width:min(1090px,92%);margin:auto}header{padding:38px 0 42px;background:#10383c;color:white}.label{font-size:13px;letter-spacing:.1em;color:#a8ddd5;font-weight:bold}h1{font-size:clamp(28px,4vw,46px);line-height:1.25;margin:16px 0}header p{max-width:860px;color:#e3f0eb;margin:0}nav{display:flex;gap:22px;overflow:auto;white-space:nowrap;padding:13px 0;font-size:14px}a{color:var(--green);text-underline-offset:4px}nav a{text-decoration:none;font-weight:700}section{background:#fff;border:1px solid var(--line);padding:clamp(16px,3vw,34px);border-radius:14px;margin:6px 0 24px}h2{font-size:clamp(21px,2.6vw,28px);line-height:1.4;margin:0 0 12px;letter-spacing:-.02em}h3{font-size:18px;margin:24px 0 10px}p{margin:10px 0 16px}b,strong{color:var(--green)}small,.note,footer{font-size:14px;color:var(--sub)}.callout{padding:14px 18px;border-left:4px solid #e1a040;background:#fff6e3;border-radius:3px;font-size:15px;margin:16px 0}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:14px}th,td{text-align:right;border-bottom:1px solid #e6ebea;padding:10px 12px}th{color:var(--sub);font-size:13px;background:#f0f4f3}td:first-child,th:first-child{text-align:left}tr:hover td{background:#eef8f4}tr.em td{background:var(--tint);font-weight:650}.neg{color:var(--rust)}.pos{color:var(--green)}.controls{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;margin:12px 0}select{border:1px solid #a6bcb8;border-radius:7px;padding:7px 10px;font:inherit;color:var(--ink);background:white;font-size:14px}.caption{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}svg{display:block;width:100%;touch-action:pan-y}.num{display:inline-block;font:600 14px/1.3 monospace;color:var(--green);margin-right:10px;vertical-align:middle}summary{font-weight:650;cursor:pointer;color:var(--green)}details{margin:15px 0}footer{margin:0 0 40px}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:22px}.twocol>*{min-width:0}#readout{font-size:14px;text-align:center;background:#f3f6f5;padding:7px} @media(max-width:720px){.twocol{display:block}header{padding:28px 0}p{font-size:15px}td,th{padding:8px}section{margin-bottom:14px}.caption{font-size:13px;gap:8px}#readout{font-size:12px}}@media print{section{break-inside:avoid}nav{display:none}.scroll{overflow:visible}table{font-size:11px}td,th{padding:5px}}
+</style>
+<header><div><div class="label">A 股短线研究　/　第二轮实验　·　数据截至 2026.09.24</div><h1>强势股回调，何时值得参与？</h1><p>把“选哪只”和“今天选几只”分开测试。模型给出名额、沿用原排序的组合回撤更小，选股优势仍有不确定性。最亮眼的降温子组，在早期行情中表现弱得多。</p></div></header>
+<main><nav><a href="#portfolio">组合净值</a><a href="#state">市场情绪</a><a href="#minute">竞价与分时</a><a href="#theme">题材主线</a><a href="#ml">模型解释</a><a href="#method">方法与来源</a></nav>
+<section id="portfolio"><h2><span class="num">01</span>让模型决定参与多少</h2>
+<p>先按行业强度和个股回调筛出至多 3 只股票。假如其中两只的预测净收益大于零，“模型直接选”买入这两只，“模型定数量”则取原排名前两只。两种做法在同一天获得相同名额，实际成交受持仓和涨跌停影响。</p>
+<div class="controls"><div class="caption"><b>━━ 对照曲线</b><span style="color:#767e95">━━ 原策略</span></div><select id="pick" aria-label="选择对照策略"></select></div>
+<svg id="plot" role="img" aria-label="对照策略和原策略累计净值"></svg><div id="readout" aria-live="polite"></div>
+<p class="note">标准成本净值，起点为 1。移动鼠标或轻触图表可看当日结果。2024 年 1 月 2 日至 2026 年 9 月 24 日，共 663 个交易日。</p>
+<div id="portfolioTable"></div><p class="note">压力列为每次买入和卖出各增加 0.10 个百分点成本后的累计收益。平均仓位取每天收盘卖出前持仓市值占前一日净资产的比例。</p>
+<div class="callout">直接选与定数量两者的日收益差均值为 −2.22 个基点，10 日分块重抽样的 95% 区间为 −7.12 至 +2.57 个基点，跨过零。累计收益的差距尚不足以证明哪种排序稳定占优。</div>
+<h3>收益是否依赖特定年份</h3><div id="annual"></div><p class="note">按连续组合的日净值分年计算。2026 年仅含截至 9 月 24 日的记录。去掉各年收益最高的 3 天，模型定数量在三段的收益依次为 +4.21%、−1.26%、+3.15%。这是集中度诊断，无法提前知道应剔除哪些天。</p>
+<p><b>把名额打乱 500 次。</b>在每个年份和相同候选数量内随机调换每日名额，保持原选股顺序与成本。累计收益中位数为 +3.83%，第 5 至 95 百分位约为 −29.82% 至 +46.77%。其中 15 次不低于原名额安排。打乱会破坏信号连续性，结果仅用于判断日期安排的作用。</p></section>
+<section id="state"><h2><span class="num">02</span>情绪降温时，回调交易有何不同</h2>
+<p>每天收盘，用主板上涨占比、昨日涨停股今日涨幅中位数、反向炸板率、涨停家数在此前 60 日的分位数取平均。低于 0.30 记为冷，达到 0.70 记为热。中间范围较此前三天均分下降至少 0.15 为降温，上升至少 0.15 为修复，其余为中性。</p>
+<div id="states"></div><p class="note">以上为 2024 年以来所有可完整结算信号，按事件等权，忽略重复持仓与资金约束。259 个降温事件来自 88 个信号日。只参与热或修复时，组合累计 −34.04%。</p>
+<h3>事后选出的降温子组</h3><div id="cool"></div>
+<div class="callout">2024 年单年贡献最大，2026 年截至样本末端只赚 7.71%，去掉收益最高的 3 天后为 −1.63%。2021 至 2023 年压力成本下亏损。区间均已看过，降温规则需要用新数据验证。</div>
+<details><summary>更换降温阈值和查看分年结果</summary><div id="sensitivity"></div><div id="coolannual"></div><p class="note">仅改变相对前三日均值的降幅，保留 0.30 至 0.70 的范围。2021 年前 60 个交易日采用当时已有的历史记录。</p></details></section>
+<section id="minute"><h2><span class="num">03</span>看见高开以后，还赚得到吗</h2>
+<p>固定使用 2024、2025、2026 年各自 6 月的信号。159 个候选里有 3 个在对比时点触及涨跌停价，剩余 156 个来自 59 个交易日。统一用后续分钟开盘价模拟成交，卖出时点保持一致。</p>
+<div class="controls"><b>比较相同事件</b><select id="yr" aria-label="分时样本年份"><option>全部</option><option>2024</option><option>2025</option><option>2026</option></select></div><div id="timing"></div><div id="condition"></div>
+<p class="note">高开放量指开盘价高于昨收参考价，09:30 记录的成交额达到过去 20 个交易日同一时刻中位数的 1.5 倍，至少有 15 个有效值。31 分、35 分信号按该分钟收盘价是否超过开盘价分类，分别在 09:32、09:36 模拟买入。</p>
+<p><b>等待到 09:36 的平均改善主要来自 2025 年。</b>与开盘买相比，三年各自 6 月的单笔差值为 −0.018、+0.629、−0.003 个百分点。开盘买入后，将卖点改到下个交易日 09:36，三期合并均值从 +0.146% 降至 +0.134%。</p>
+<div class="callout">09:30 记录中有 95 条最高价等于最低价，其余 61 条存在价格区间。各年记录结构不同，不能由此还原 09:15 至 09:25 的竞价委托、撤单或未匹配量。只用这 95 条，放量高开 25 笔的均值为 −0.71%。</div>
+<details><summary>用个股过去 20 次开盘检验“超预期”</summary><p>要求高开幅度为正且超过该股此前 20 个有效交易日开盘涨幅的第 80 百分位。较大样本仅能用当天收盘模拟买入，已排除收盘触及涨跌停的事件。两种入场时点及样本不能直接混合。</p><div id="gap"></div></details></section>
+<section id="theme"><h2><span class="num">04</span>同题材的股票越多，反弹越强吗</h2>
+<p>读取 2026 年 178 个交易日的涨停复盘。用过去 5 天与候选股票名称、收盘价对应的涨停记录提取标签，再看截至信号日的 3 天里同一标签覆盖了多少只其他股票。523 个候选中 499 个有标签，另外 24 个标记为缺失。</p><div id="topic"></div>
+<p class="note">上表从 2026 年 1 月 5 日开始，以现金独立起算，与跨年持仓的组合口径有别。“同名额对照”沿用有标签股票的原排序，每天选取与去泛词组相同的数量。</p>
+<p>去掉业绩、重组、国资等泛化词后，至少有两只同标签股票的 256 个可结算事件平均 +0.20%，其余 230 个平均 +0.84%。与同名额对照的组合日均收益差为 +2.82 个基点，95% 区间为 −4.81 至 +11.15。标签可能被事后修订，也会遗漏同义词，暂不把它作为硬性买入条件。</p></section>
+<section id="ml"><h2><span class="num">05</span>模型在哪些信号上改变了判断</h2>
+<p>LightGBM 每年重新训练一次，只使用此前已经平仓、结果已知的候选样本。输入 17 个因子，训练目标为扣费后的收益率，训练时裁剪至 ±15%，回测按实际涨跌。以下按当年平均绝对 SHAP 贡献排序。</p><div id="shap"></div><p class="note">括号内单位为收益百分点。贡献大小反映模型使用特征的程度，不表示影响方向或因果关系。逐个信号的正负贡献见压缩包内 contributions.csv。三个年份的预测值与实现收益秩相关都较弱。</p>
+<details><summary>查看所有配对检验</summary><div id="pairs"></div><p class="note">以每日组合收益相减，按连续 10 日为块有放回抽取 3,000 次，区间取两侧 2.5% 分位。未校正多重比较或选模过程，不宜据此确认未来收益。</p></details></section>
+<section id="method"><h2><span class="num">06</span>研究边界与下一轮验证</h2>
+<p><b>候选池。</b>沪深 00 和 60 开头主板股票，上市至少 90 个自然日，排除风险警示和最近交易不连续的股票，股价至少 2 元，近 5 日日均成交额至少 1 亿元。昨天结束的 5 天里出现涨停且累计涨幅至少 8%，今天回落 1% 至 5%。采用上月行业快照，行业 5 日收益中位数排名达到第 75 百分位，按截至今天的 5 日涨幅和成交额降序取前三。</p>
+<p><b>成交与成本。</b>初始资金 100 万元，信号日收盘后确定候选，下一交易日开盘买入，按前日净值六分之一和预留 10% 涨幅估算整手数量。同股持有期间跳过，开盘涨跌停、停牌或转为风险警示时放弃买入。买入后再过一个交易日收盘卖出，停牌或收盘跌停则顺延。按昨收参考价衔接除权除息。买卖综合摩擦分别为 0.08% 和 0.13%，压力情形为 0.18% 和 0.23%。未逐单模拟排队、最低佣金与市场冲击。</p>
+<p><b>验证顺序。</b>保留降温阈值 0.15、模型定数量、原组合三个版本。新增交易日逐日记录候选、预定名额、实际成交和未成交原因。先积累 60 个新的降温信号日，再比较扣费后的收益、回撤、压力成本和盈利集中度。60 日为研究计划，不能保证统计把握度。</p>
+<p class="note">选股思路参考 <a href="https://www.tgb.cn/a/1ykw1M5al2J">炒股养家《论反弹》</a>、<a href="https://www.tgb.cn/a/1ykC4fK5rR0">作手新一的交易复盘</a>。参数、模型和仓位均由本研究设定，未使用龙虎榜席位，也没有个人交易记录可供验证。</p>
+<div class="caption"><a href="https://github.com/noblechang/a-share-data/releases/tag/FREE_DATA_v0">日线与行业</a><a href="https://huggingface.co/datasets/neigezhu/china-a-share-1min-ohlcv">分钟行情</a><a href="https://www.qqswm.com/lianban/">涨停复盘档案</a><a href="https://tushare.pro/document/2?doc_id=353">竞价数据接口说明</a></div></section>
+<footer>研究版本 2.0　·　离线报告　·　历史模拟仅供研究，无法保证实际成交或未来收益。</footer></main>
+<script>
+const D=/*DATA*/, $=s=>document.getElementById(s), names={X:'原策略',NV:'避开冷与降温',EQ:'仅热或修复',ONE:'原排名第一',AI:'模型排名第一',POS:'模型直接选',PK:'模型定数量',COOL:'仅降温 · 事后',TM:'有标签',TH:'同标签另有 ≥2 只',TC:'去泛词另有 ≥2 只',TK:'同名额对照'};
+function pc(x,k=2){return '<span class="'+(+x<0?'neg':'pos')+'">'+(+x>0?'+':'')+(+x).toFixed(k)+'%</span>'}
+function table(id,heads,rows){$(id).innerHTML='<div class="scroll"><table><thead><tr>'+heads.split('|').map(s=>'<th>'+s+'</th>').join('')+'</tr></thead><tbody>'+rows.map(x=>'<tr class="'+(x[0]===names.PK?'em':'')+'">'+x.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+function portfolio(id,period,list){table(id,'策略|平仓笔数|累计收益|最大回撤|平均仓位|胜率|压力收益',list.map(m=>{let g=c=>D.summary.find(r=>r.model===m&&r.start.startsWith(period)&&r.cost===c),s=g('standard');return [names[m],s.closed,pc(s.total_pct),pc(s.maxdd_pct),s.exposure_pct+'%',s.win_pct+'%',pc(g('stress').total_pct)]}))}
+portfolio('portfolioTable','2024',['X','POS','PK','ONE','AI','NV','EQ']);portfolio('topic','2026',['X','TM','TH','TC','TK'])
+table('annual','策略|2024|2025|2026 至 9 月 24 日',['X','POS','PK'].map(m=>[names[m],...D.annual.filter(a=>a.model===m&&a.period==='2024').map(a=>pc(a.total_pct))]))
+function group(id,b){table(id,'信号或成交时点|笔数|信号日|单笔均值|中位数|胜率',b.map(x=>[x.group,x.n,x.days,pc(x.mean_pct,3),pc(x.median_pct,3),x.win_pct+'%']))}
+group('states',D.groups.filter(a=>a.test==='情绪'&&a.year==='全部'))
+let cool=D.exploratory.filter(a=>a.model==='COOL')
+table('cool','阶段|平仓笔数|累计收益|最大回撤|平均仓位|压力收益',cool.filter(a=>a.cost==='standard').map(a=>[a.start<'2024'?'2021 至 2023':'2024 至样本末',a.closed,pc(a.total_pct),pc(a.maxdd_pct),a.exposure_pct+'%',pc(cool.find(b=>b.start===a.start&&b.cost==='stress').total_pct)]))
+table('sensitivity','下降幅度|2021 至 2023|2024 至样本末',['0.1','0.15','0.2'].map(d=>[Number(d).toFixed(2),...D.cool_sensitivity.filter(a=>a.delta===d).map(a=>pc(a.total_pct))]))
+table('coolannual','年份|累计收益|去掉最强 3 日',D.year_check.filter(a=>a.cost==='standard'&&a.model==='COOL').map(a=>[a.year,pc(a.total_pct),pc(a.omit_best_3_pct)]))
+function minutes(){for(let [id,test] of [['timing','时点'],['condition','条件']])group(id,D.groups.filter(r=>r.test===test&&r.year===$('yr').value).map(x=>({...x,group:x.group.replace('31分站上','09:31 高于开盘 · ').replace('35分站上','09:35 高于开盘 · ').replace('高开放量','高开放量 · ')})))}
+$('yr').onchange=minutes;minutes()
+group('gap',D.gap_check.filter(a=>a.year==='全部').map(x=>({...x,group:(x.field==='at_close'?'收盘':'09:32')+(x.high==='1'?' · 超预期':' · 其余')})))
+let feats={prev_zt:'昨日涨停股表现',amount:'当日成交额',r10:'10 日涨幅',delta:'情绪变化',score:'情绪分数',r:'当日涨跌',avg:'日均成交额',m5:'市场 5 日涨幅',r5:'5 日涨幅'}
+table('shap','预测年|训练数|预测数|第一|第二|第三|秩相关',['2024','2025','2026'].map((y,i)=>{let a=D.tree_shap.filter(z=>z.year===y).sort((x,y)=>y.abs_mean-x.abs_mean);return [y,a[0].train,a[0].test,...a.slice(0,3).map(z=>(feats[z.feature]||z.feature)+' ('+(+z.abs_mean).toFixed(3)+')'),['0.062','−0.003','0.063'][i]]}))
+table('pairs','测试组 − 对照组|交易日|日均差 (bp)|95% 下界|95% 上界',D.pairs.map(a=>[names[a.model]+' − '+names[a.control],a.days,a.mean_bp,a.low_bp,a.high_bp]))
+$('pick').innerHTML=['PK','POS','COOL','EQ','NV','ONE','AI'].map(k=>'<option value="'+k+'">'+names[k]+'</option>').join('')
+const svg=$('plot')
+function chart(){let key=$('pick').value,a=D.nav[key],b=D.nav.X,N=a.length,w=Math.max(300,svg.clientWidth),h=w<580?220:290,l=42,r=w-14,lo=Math.floor(Math.min(...a,...b)*5)/5,hi=Math.ceil(Math.max(...a,...b)*5)/5,X=i=>l+(r-l)*i/(N-1),Y=v=>h-30-(v-lo)*(h-50)/(hi-lo)
+svg.setAttribute('viewBox','0 0 '+w+' '+h);let lines=''
+for(let t=lo;t<=hi+.001;t+=hi-lo>1.5?.4:.2)lines+='<text x="3" y="'+(Y(t)+4)+'" fill="#4b646a" font-size="12">'+t.toFixed(1)+'</text><path stroke="#e3e8e6" d="M'+l+','+Y(t)+'H'+r+'"/>'
+for(let y of ['2024','2025','2026'])lines+='<text x="'+X(D.dates.findIndex(d=>d.startsWith(y)))+'" y="'+(h-5)+'" fill="#4b646a" font-size="12">'+y+'</text>'
+for(let [v,c] of [[b,'#767e95'],[a,'#007469']])lines+='<polyline stroke-linejoin="round" fill="none" stroke-width="1.9" stroke="'+c+'" points="'+v.map((q,i)=>X(i).toFixed(2)+','+Y(q).toFixed(2)).join(' ')+'"/>'
+svg.innerHTML=lines+'<path id="cursor" stroke="#94a7a8" stroke-dasharray="3 3"/>'
+function show(i){$('cursor').setAttribute('d','M'+X(i)+' 18V'+(h-30));$('readout').textContent=D.dates[i]+'　'+names[key]+' '+a[i].toFixed(3)+'　原策略 '+b[i].toFixed(3)}
+svg.onpointermove=svg.onpointerdown=ev=>show(Math.min(N-1,Math.max(0,Math.round((ev.clientX-svg.getBoundingClientRect().left-l)/(r-l)*(N-1)))));show(N-1)}
+$('pick').onchange=chart;window.onresize=chart;chart()
+</script></html>

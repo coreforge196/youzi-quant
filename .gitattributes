@@ -1,0 +1,9 @@
+* text=auto
+*.cmd text eol=crlf
+*.py text eol=lf
+*.md text eol=lf
+*.vue text eol=lf
+*.ts text eol=lf
+*.csv -text
+*.gz binary
+*.duckdb binary
