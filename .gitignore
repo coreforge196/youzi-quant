@@ -3,6 +3,7 @@ __pycache__/
 .venv/
 .env
 .env.*
+!/backend/.env.example
 *.duckdb*
 *.parquet
 mins/
@@ -30,3 +31,18 @@ experiments_v3/web/backend/static/
 *.part
 *.pem
 *.key
+/data/
+/research/baseline/inputs/
+/research/baseline/library/
+/research/baseline/results/
+/research/baseline/pullback_lab.html
+/backend/static/
+/backend/build/
+/backend/dist/
+/frontend/dist/
+/frontend/test-results/
+/frontend/playwright-report/
+node_modules/
+*.egg-info/
+/build/
+/dist/

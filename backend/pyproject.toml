@@ -1,0 +1,39 @@
+[project]
+name = "youzi-quant"
+version = "1.2.0"
+description = "YouziQuant 个人 A 股选股与量化研究工作台"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "duckdb==1.4.3",
+    "fastapi==0.116.1",
+    "uvicorn==0.35.0",
+    "filelock>=3.16,<4",
+    "baostock==0.9.4",
+    "openai>=2,<3",
+    "python-dotenv>=1,<2",
+    "lightgbm>=4.6,<5",
+    "numpy>=2,<3",
+]
+
+[project.scripts]
+youzi-quant = "youzi_quant.cli:main"
+
+[dependency-groups]
+dev = ["httpx>=0.28,<0.29", "pytest>=8,<9"]
+
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["youzi_quant*", "app"]
+namespaces = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[[tool.uv.index]]
+url = "https://pypi.tuna.tsinghua.edu.cn/simple"
+default = true

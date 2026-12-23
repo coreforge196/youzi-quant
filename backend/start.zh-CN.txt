@@ -1,0 +1,10 @@
+need_uv=请先安装 uv，再重新打开启动菜单。
+dev=开发模式    前后端分离，支持热更新
+build=正式模式    构建前端并启动后端
+prod=仅启动后端  使用已构建的正式页面
+quit=退出
+choose=请选择
+need_build=请先在启动菜单选择 2 构建正式页面。
+url=本机接口
+need_node=开发或构建需要先安装 Node.js 和 npm。
+failed=启动失败，请检查上方提示和 README.md。
